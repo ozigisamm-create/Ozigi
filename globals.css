@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Brand tokens                                                        */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-navy: #101c2c;
+  --color-navy-800: #17273d;
+  --color-navy-700: #22364f;
+  --color-ivory: #f8f6f1;
+  --color-paper: #ffffff;
+  --color-gold: #b89a61;
+  --color-gold-deep: #8a6f3c; /* darker gold for small text on light backgrounds (AA contrast) */
+  --color-charcoal: #252a30;
+  --color-stone: #e8e8e5;
+  --color-muted: #5b636d; /* secondary text on ivory/white (AA contrast) */
+
+  --font-serif: var(--font-playfair), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(16 28 44 / 0.04), 0 12px 32px -12px rgb(16 28 44 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(16 28 44 / 0.05), 0 24px 48px -16px rgb(16 28 44 / 0.22);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-navy);
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  /* Visible, consistent focus state across the whole site */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable editorial utilities (components layer so Tailwind utilities can override) */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* ------------------------------------------------------------------ */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+  }
+  .on-dark .eyebrow {
+    color: var(--color-gold);
+  }
+
+  .gold-rule {
+    display: block;
+    width: 3rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  .prose-editorial p {
+    margin-top: 1.1em;
+    max-width: 68ch;
+  }
+  .prose-editorial h2 {
+    margin-top: 2.4em;
+    font-size: 1.75rem;
+  }
+  .prose-editorial h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+  }
+  .prose-editorial ul {
+    margin-top: 1.1em;
+    max-width: 68ch;
+    list-style: none;
+    padding: 0;
+  }
+  .prose-editorial ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 0.6em;
+  }
+  .prose-editorial ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.55rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion (all of it opt-in and disabled for reduced-motion users)     */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-armed {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s var(--ease-premium),
+      transform 0.8s var(--ease-premium);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-armed.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .page-enter {
+    animation: page-enter 0.6s var(--ease-premium) both;
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .float-slow {
+    animation: float-slow 9s ease-in-out infinite;
+  }
+  .float-slower {
+    animation: float-slow 12s ease-in-out infinite reverse;
+  }
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .pulse-ring {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: pulse-ring 4.5s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
